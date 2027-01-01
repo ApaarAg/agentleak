@@ -39,7 +39,7 @@ func TestScanReportFiles(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var out, errOut bytes.Buffer
-			if code := runScanTo(home, tc.files, false, false, tc.allFiles, nil, &out, &errOut); code != 1 {
+			if code := runScanTo(home, tc.files, false, false, 0, tc.allFiles, nil, &out, &errOut); code != 1 {
 				t.Fatalf("scan exit = %d, want 1 (err=%q)", code, errOut.String())
 			}
 			for _, want := range tc.want {
@@ -56,8 +56,8 @@ func TestScanReportFiles(t *testing.T) {
 	}
 
 	var jsonDefault, jsonAll, errOut bytes.Buffer
-	runScanTo(home, files, false, true, false, nil, &jsonDefault, &errOut)
-	runScanTo(home, files, false, true, true, nil, &jsonAll, &errOut)
+	runScanTo(home, files, false, true, 0, false, nil, &jsonDefault, &errOut)
+	runScanTo(home, files, false, true, 0, true, nil, &jsonAll, &errOut)
 	if jsonDefault.String() != jsonAll.String() || !strings.Contains(jsonAll.String(), "~/third.log") {
 		t.Errorf("--all-files should leave JSON output unchanged with all paths present:\n%s\n%s", &jsonDefault, &jsonAll)
 	}
